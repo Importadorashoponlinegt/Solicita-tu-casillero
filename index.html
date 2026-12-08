@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicita tu casillero | ShopOnlineGT</title>
+
+<style>
+:root{
+--primary:#111827;
+--accent:#e11d48;
+--bg:#f5f7fb;
+--card:#fff;
+--muted:#6b7280;
+--line:#e5e7eb
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+font-family:Arial,Helvetica,sans-serif;
+color:#111827
+}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.card{
+background:var(--card);
+border-radius:18px;
+padding:24px;
+box-shadow:0 7px 26px rgba(0,0,0,.08)
+}
+h1{margin:0;text-align:center;font-size:27px}
+.sub{
+text-align:center;
+color:var(--muted);
+font-size:14px;
+margin:7px 0 22px
+}
+.section-title{
+font-size:18px;
+font-weight:700;
+margin:22px 0 15px;
+padding-bottom:10px;
+border-bottom:1px solid var(--line)
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.full{grid-column:1/-1}
+label{font-size:14px;font-weight:700}
+.required{color:var(--accent)}
+input,textarea{
+width:100%;
+border:1px solid #d1d5db;
+border-radius:10px;
+padding:12px;
+font-size:16px;
+background:#fff;
+font-family:Arial,Helvetica,sans-serif
+}
+input{height:46px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{
+outline:2px solid rgba(225,29,72,.15);
+border-color:var(--accent)
+}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.terms{
+margin-top:18px;
+padding:13px;
+border-radius:10px;
+background:#f9fafb;
+border:1px solid var(--line)
+}
+.terms label{
+display:flex;
+align-items:flex-start;
+gap:9px;
+font-weight:600;
+line-height:1.5
+}
+.terms input{
+width:19px;height:19px;min-width:19px;margin-top:2px
+}
+.btn{
+width:100%;height:48px;border:0;border-radius:11px;
+background:var(--accent);color:#fff;font-size:16px;
+font-weight:700;cursor:pointer;margin-top:18px
+}
+.btn:hover{opacity:.92}
+.btn:disabled{opacity:.6;cursor:wait}
+.message{
+display:none;margin-top:12px;padding:10px;
+border-radius:9px;font-size:13px;text-align:center
+}
+.error{display:block;background:#fff1f2;color:#be123c}
+.confirmation{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(17,24,39,.65);
+z-index:10;
+align-items:center;
+justify-content:center;
+padding:18px
+}
+.confirmation-box{
+background:#fff;
+border-radius:18px;
+padding:30px 22px;
+max-width:430px;
+width:100%;
+text-align:center;
+box-shadow:0 10px 35px rgba(0,0,0,.2)
+}
+.confirmation-box h2{color:#047857;font-size:25px}
+.confirmation-box p{font-size:16px;line-height:1.5}
+.footer{
+text-align:center;font-size:11px;
+color:var(--muted);margin-top:18px
+}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.card{padding:18px}
+h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="card">
+
+<h1>Solicita tu casillero</h1>
+<div class="sub">
+Regístrate en nuestro servicio courier de USA a Guatemala.
+</div>
+
+<form id="formulario">
+
+<div class="section-title">Datos personales</div>
+
+<div class="grid">
+
+<div class="field full">
+<label>Nombre completo <span class="required">*</span></label>
+<input type="text" id="nombre" autocomplete="name" required>
+</div>
+
+<div class="field">
+<label>Número de DPI <span class="required">*</span></label>
+<input type="text" id="dpi" inputmode="numeric" required>
+</div>
+
+<div class="field">
+<label>Teléfono <span class="required">*</span></label>
+<input type="tel" id="telefono" autocomplete="tel" required>
+</div>
+
+<div class="field full">
+<label>Correo electrónico <span class="required">*</span></label>
+<input type="email" id="correo" autocomplete="email" required>
+</div>
+
+</div>
+
+<div class="section-title">Dirección de entrega</div>
+
+<div class="grid">
+<div class="field full">
+<label>¿En qué dirección te gustaría recibir tus paquetes? <span class="required">*</span></label>
+<textarea id="direccion" placeholder="Escribe tu dirección completa" required></textarea>
+</div>
+</div>
+
+<div class="section-title">Datos para facturación</div>
+
+<div class="grid">
+<div class="field full">
+<label>Nombre y NIT <span class="required">*</span></label>
+<textarea id="facturacion" placeholder="Nombre o razón social y NIT" required></textarea>
+</div>
+</div>
+
+<div class="terms">
+<label>
+<input type="checkbox" id="acepto" required>
+<span>Acepto los términos y condiciones y confirmo que la información proporcionada es verídica.</span>
+</label>
+</div>
+
+<button type="submit" class="btn" id="boton">
+SOLICITAR MI CASILLERO
+</button>
+
+<div id="mensaje" class="message"></div>
+
+</form>
+
+<div class="footer">
+Importadora Shop Online · Guatemala
+</div>
+</div>
+</div>
+
+<div class="confirmation" id="confirmacion">
+<div class="confirmation-box">
+<h2>¡Tu casillero está listo!</h2>
+<p>¡Gracias por registrarte a nuestro servicio courier!</p>
+<p>Verifica tu correo electrónico.</p>
+</div>
+</div>
+
+<script>
+const URL_APPS_SCRIPT =
+"https://script.google.com/macros/s/AKfycbx9D6X4WoV9FipZC9vl-MIjnrb9M6aBInA7v0jFH-ln4OpKwaMoSxp2bAWCrB7Xw3NtoQ/exec";
+
+document.getElementById("formulario").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const boton=document.getElementById("boton");
+const mensaje=document.getElementById("mensaje");
+
+boton.disabled=true;
+boton.textContent="ENVIANDO...";
+
+const datos={
+nombre:document.getElementById("nombre").value.trim(),
+dpi:document.getElementById("dpi").value.trim(),
+telefono:document.getElementById("telefono").value.trim(),
+direccion:document.getElementById("direccion").value.trim(),
+facturacion:document.getElementById("facturacion").value.trim(),
+correo:document.getElementById("correo").value.trim()
+};
+
+try{
+
+await fetch(URL_APPS_SCRIPT,{
+method:"POST",
+mode:"no-cors",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify(datos)
+});
+
+document.getElementById("formulario").reset();
+document.getElementById("confirmacion").style.display="flex";
+
+}catch(error){
+
+mensaje.textContent="No fue posible enviar el registro. Intenta nuevamente.";
+mensaje.className="message error";
+boton.disabled=false;
+boton.textContent="SOLICITAR MI CASILLERO";
+
+}
+
+});
+</script>
+</body>
+</html>
